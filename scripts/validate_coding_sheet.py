@@ -76,7 +76,7 @@ def check_study_logs(path: Path, effects: pd.DataFrame) -> tuple[list[str], list
         effects[["publication_id", "study_id", "design"]].itertuples(index=False, name=None), start=2
     ):
         if str(paper).strip() not in reports:
-            errors.append(f"Row {row} lacks a positive abstract screen with the abstract and method clue.")
+            errors.append(f"Row {row} lacks a positive abstract screen with the abstract and any empirical clue (e.g., N or SEM).")
         if (str(paper).strip(), str(study).strip(), str(design).strip()) not in verified:
             errors.append(f"Row {row} lacks a unique study cleared for coding with matching design and full-text evidence.")
     return errors, []

@@ -43,6 +43,10 @@ eligibility:
   study_design:
     allowed: ["primary survey", "primary experiment"]
     require_abstract_clue: true
+    abstract_clue_examples: ["empirical study", "sample size", "SEM", "regression", "experiment", "survey"]
+    any_empirical_clue_suffices_for_full_text_review: true
+    require_design_named_in_abstract: false
+    exclude_reports_clearly_based_entirely_on_secondary_data: true
     require_full_text_confirmation: true
     exclude_secondary_data: true
     unresolved: pending

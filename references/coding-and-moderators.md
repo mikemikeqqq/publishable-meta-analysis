@@ -27,9 +27,11 @@ Use the following fields in the bundled workbook. For a different workbook, map 
 
 | Sheet | Evidence for an effect entering analysis |
 |---|---|
-| `screening` | Link by `PaperID`. Keep the abstract in `Abstract`, the authors' relevant method wording in `Reason`, and `advance` or `进入全文获取阶段` in `Screening decision` for a positive screen. |
+| `screening` | Link by `PaperID`. Keep the abstract in `Abstract`, any one empirical clue (e.g., `empirical study`, `N = 320`, `SEM`, `experiment` or `survey`) in `Reason`, and `advance` or `进入全文获取阶段` in `Screening decision` for a positive screen. |
 | `eligibility` | Link by `PaperID` and `StudyID`. Record who collected the data and the questionnaire or manipulation procedure in `Notes`, with a page or section in `Source location`. For verified studies, enter `1` in `Original empirical study` and `Full text assessed`. Use `primary survey` or `primary experiment` in `Design`. Mark `Coding status` as `ready` or `可进入编码` only after the design and other eligibility checks pass. |
 | `effect_sizes` | Carry the matching IDs and verified `design` code into each eligible row. Preserve subtypes in `raw_extraction` under `Design Type`. Classify an experiment with questionnaire outcomes as `primary experiment` for the manipulated contrast. Count each effect once. |
+
+The abstract screen operates at the report level. Advance records with a generic empirical clue even if the data source is unspecified. Exclude reports clearly relying entirely on secondary data. Establish the design for each study from the full text.
 
 A primary survey requires new questionnaire responses. A primary experiment requires a manipulation and comparison carried out for the study. Exclude secondary data even if originally collected by survey or experiment. Separate mixed studies and verify the source of the specific effect. Withhold inseparable estimates. For decisions and examples see `research-workflow.md`.
 

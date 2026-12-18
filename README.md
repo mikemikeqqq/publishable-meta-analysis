@@ -20,9 +20,11 @@ git clone https://github.com/mikemikeqqq/publishable-meta-analysis.git "$HOME/.a
 
 ## 研究设计纳入标准
 
-只纳入研究团队为本研究新开展的问卷调查或实验。摘要须提供相应的方法线索，全文须能核实参与者、数据来源及问卷施测或实验操纵过程。摘要缺失或线索不足时单列待核，不计入纳入数。二手数据分析一律排除，包括对既有调查或实验数据的再分析。多研究论文只提取符合条件且可单独识别的效应。
+**摘要初筛**　主题相关时，出现 empirical study、样本量、SEM、回归分析、experiment、survey 等任一实证线索即可进入全文核查，无需在摘要里明确写出问卷或实验。明确只使用二手数据的直接排除。
 
-For new screening, require an abstract clue and full-text confirmation of a primary questionnaire survey or participant experiment. Exclude secondary data. Reconcile mixed reports study by study using the [eligibility rules](references/research-workflow.md#study-design-and-data-source).
+**全文纳入**　逐项核实数据来源和研究设计。只纳入为本研究新开展的问卷调查或实验。既有调查或实验数据的再分析也属于二手数据。混合研究只提取可单独识别的合格效应。
+
+Any empirical clue in a relevant abstract warrants full-text review unless the evidence is clearly ineligible. At full text, verify a primary survey or experiment and exclude secondary data. Reconcile mixed reports study by study using the [eligibility rules](references/research-workflow.md#study-design-and-data-source).
 
 ## Choose a starting point
 
