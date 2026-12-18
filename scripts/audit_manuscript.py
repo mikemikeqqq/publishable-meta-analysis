@@ -53,7 +53,11 @@ def audit(text: str, manifest: dict[str, Any]) -> dict[str, list[str]]:
         if section.lower() not in lower:
             major.append(f"Required section not detected: {section}")
 
-    placeholders = re.findall(r"(?i)(?:\bTODO\b|\bTBD\b|insert\s+(?:table|figure)|\[value\]|\[citation\]|\bXX+\b)", text)
+    # Journal placement markers can be intentional. Preserve other checks.
+    inspect_text = re.sub(r"(?i:\bappendix)\s+X{2,3}\b", "Appendix", text)
+    if manifest.get("allow_placement_markers") is True:
+        inspect_text = re.sub(r"(?i)\binsert\s+(?:table|figure)\s+\d+[a-z]?\b", "", inspect_text)
+    placeholders = re.findall(r"(?i)(?:\bTODO\b|\bTBD\b|insert\s+(?:table|figure)|\[value\]|\[citation\]|\bXX+\b)", inspect_text)
     if placeholders:
         major.append(f"Unresolved placeholder(s): {len(placeholders)}")
 
@@ -61,7 +65,8 @@ def audit(text: str, manifest: dict[str, Any]) -> dict[str, list[str]]:
     figure_gaps = find_number_gaps(text, "Figure")
     appendix_gaps = find_number_gaps(text, "Appendix")
     letters = sorted(set(re.findall(r"\b(?:web\s+)?appendix\s+([A-Z])\b", text, re.I)))
-    if full and letters:
+    roman_series = re.search(r"(?i:\bappendix)\s+[IVXLCDM]{2,}\b", text)
+    if full and letters and not roman_series:
         seen = {x.upper() for x in letters}
         gaps = [chr(n) for n in range(ord("A"), ord(max(seen)) + 1) if chr(n) not in seen]
         if gaps:

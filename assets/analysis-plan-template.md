@@ -8,6 +8,8 @@ Status, date, data version, author-approved decisions and remaining choices. Dis
 
 Advance potentially relevant reports unless clearly ineligible. Record an empirical clue or a reason for retrieval based on the title or topic when the abstract is missing or uninformative. Verify a primary questionnaire survey or participant experiment at full text. Record the data source and method location per study. Exclude secondary data and other designs. Specify how to resolve missing evidence, mixed samples and nonseparable estimates before extraction.
 
+List the relationship, approved analysis ID, included reports, studies, independent samples, source effects, fitted units, inferential clusters, N basis and changes in membership for each model. Use [the membership template](analysis-membership.csv) where appropriate.
+
 ## 3. Construct and relationship definitions
 
 ## 4. Target effect, contrast, positive direction, conversion hierarchy and variance

@@ -1,6 +1,6 @@
 ---
 name: publishable-meta-analysis
-description: Design, run, review or write a meta-analysis in English or Chinese (元分析、荟萃分析). Retain plausible records even with sparse or missing abstracts. Verify primary surveys or experiments at full text and exclude secondary data. Use for literature search, PRISMA, PDF retrieval, coding, construct mapping, effect-size integration, dependence, bias, meta-SEM/MASEM, HLM, meta-regression, predictions, tables, figures, appendices and journal revisions. Preserve approved analyses.
+description: Design, run, review or write a meta-analysis in English or Chinese (元分析、荟萃分析). Retain plausible records even with sparse or missing abstracts. Verify primary surveys or experiments at full text and exclude secondary data. Use for literature search, PRISMA, PDF retrieval, coding, construct mapping, effect-size integration, dependence, bias, meta-SEM/MASEM, HLM, meta-regression, predictions, manuscripts, exhibits, web appendices and journal revisions. Preserve approved analyses.
 ---
 
 # Publishable Meta-Analysis
@@ -49,7 +49,10 @@ Load only what the task requires. The Chinese prompt library offers copyable req
 | Search protocol, eligibility, overlap, extraction, agreement and provenance | `references/research-workflow.md` |
 | Coding fields, moderator definitions, missing values and contextual indicators | `references/coding-and-moderators.md` |
 | Effect-size conversion, pooling, diagnostics, model choice or interpretation | `references/statistics-guide.md` |
-| Theory, contribution, literature dialogue, manuscript or response writing | `references/manuscript-writing-guide.md` |
+| Evidence sets, cell counts, moderator subsets and comparisons | `references/analysis-reporting.md` and `assets/analysis-membership.csv` |
+| Main article, theoretical contribution and literature dialogue | `references/manuscript-writing-guide.md` and `skills/meta-analysis-manuscript/references/authoring.md` |
+| Web appendix selection, cross-references and supplementary tables | `skills/meta-analysis-appendix/references/supplement.md` and `skills/meta-analysis-appendix/assets/exhibit-shells.md` |
+| Choosing where to report each analysis using published examples | `references/paired-exemplars.md` |
 | Matching an exemplar and deciding what belongs in the article | `references/source-patterns.md` |
 | PRISMA 2020 flow chart, phased updates and count checks | `references/prisma-flow-zh.md` (copyable prompt) and the PRISMA section in `references/tables-figures-appendices.md` |
 | Table shells, black-and-white diagrams and supplementary files | `references/tables-figures-appendices.md` |
@@ -65,12 +68,14 @@ Load only what the task requires. The Chinese prompt library offers copyable req
 - For new coding separate reported values from derivations. Record page, table, group, time, model, precision, sign and dependence. Apply defensible equivalence and sampling-error rules within each relationship. Keep studies contributing a subset of eligible paths.
 - Choose the metric, weighting, variance estimator, clustering, missingness rules, identification constraints and diagnostics according to the design. Write rerunnable scripts for new analyses and record settings. No universal effect metric, moderator list, sample cutoff or model sequence applies.
 - Check null, reversed, unstable and sparse results as carefully as significant ones. Select primary models by theory, design and estimability. Document exploratory searches and selection uncertainty. Never optimize a scientific claim for a count of significant coefficients.
+- For each synthesis, matrix cell, moderator analysis, sensitivity or verification study, identify which evidence actually contributes. Explain membership changes before comparing estimates. Test a claimed difference directly. If only separate estimates exist, describe them separately.
 - For meta-SEM explain how degrees of freedom arise. When a just-identified model reproduces the fitted moments, explain why global fit is uninformative. For testable restrictions report the actual fit as appropriate. Keep the main direct path if specified.
 
 ### Writing and exhibits
 
 - In critique, be direct about identification, overlap, evidence and the consequence for publication. In a manuscript, state supported conclusions precisely and positively. Put material design boundaries and proposed tests together in Limitations and Future Research. Keep essential methods and uncertainty with the results.
 - Use established constructs and verified literature. Explain what prior studies disagree about, what the synthesis distinguishes and how each result revises a specific claim. Revisit those studies in the Discussion. Use `assets/claim-evidence-matrix.csv` for complex revisions.
+- Map each disputed prior prediction to the actual test and the corresponding Discussion contribution. If needed, use `skills/meta-analysis-manuscript/assets/argument-map.csv`. Use `skills/meta-analysis-appendix/assets/exhibit-map.csv` for the callout, heading, evidence and decision that each supplement supports. Check the target content even if its label matches.
 - Adapt `assets/manuscript-outline.md` to the journal and exemplar. Prefer a concise, finding-led abstract unless reporting rules require numbers. With all four analyses, a useful Results sequence is *Effect size integration*, *Meta-SEM results*, *HLM results*, *Prediction of effect sizes*. Omit inapplicable sections. Avoid a repeated list of research questions.
 - Use compact, editable, single-spaced tables without color or shading. Default to 12 pt Times New Roman for English and 12 pt SimSun for Chinese. Use monochrome conceptual and statistical figures. For PRISMA use the two-column study selection layout with a yellow header, blue stage labels and pending downstream nodes. Separate an uncluttered conceptual framework from a coefficient diagram. Each supplement should answer a specific reproducibility or sensitivity question.
 
@@ -85,6 +90,8 @@ python scripts/generate_prisma.py reconciled-counts.json --out flow.svg --bundle
 python scripts/generate_meta_figures.py forest study-estimates.csv --out forest.svg
 python scripts/generate_meta_figures.py funnel study-estimates.csv --out funnel.svg
 python scripts/generate_meta_figures.py predicted model-predictions.csv --out predictions.svg
+python scripts/summarize_analysis_sets.py membership.csv --out coverage.csv
+python skills/meta-analysis-appendix/scripts/check_appendix_links.py manuscript.docx appendix.docx --out links.md
 python scripts/audit_manuscript.py manuscript.docx --manifest project.yaml --out manuscript-audit.md
 ```
 

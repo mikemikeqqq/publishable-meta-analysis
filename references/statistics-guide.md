@@ -9,6 +9,8 @@
 7. Predict effects and compare scenarios
 8. Verify and reconcile
 
+For a multi-model project, first use [matching evidence to inference](analysis-reporting.md) to reconcile analysis subsets, units and planned comparisons. Distinguish the sample for each run from the complete review corpus.
+
 ## 1. Define the estimand and evidence units
 
 Record the outcome, focal contrast, comparator, direction, time, population, effect scale and adjustment status. For a revision, recover these from the approved analysis and source code. For a new analysis specify them independently of the estimates. Preserve a project's special inclusion rules. A variant may legitimately belong to a broader contrast when the coding definition includes it.
@@ -67,6 +69,10 @@ For each matrix cell record the studies, k, sample sizes, overlap, pooled coeffi
 Distinguish conventional path analysis on separately pooled correlations from formal two-stage SEM using the stage-one sampling covariance or weight matrix, and from one-stage MASEM. Name the fitted method accurately. See [Jak et al. on MASEM](https://pmc.ncbi.nlm.nih.gov/articles/PMC8518551/). A conventional effective sample size does not propagate first-stage uncertainty. If using a harmonic mean, specify the included positive cell sizes and compute `m / Σ(1/Nᵢ)` over those m cells. Do not conflate this N with total individuals.
 
 Use one clearly labeled primary uncertainty basis, matching SE, CI and p. Different effective Ns can change uncertainty and sometimes fitted estimates. Identify the source of each N. An alternative N is a sensitivity assumption, not another participant pool. Show a secondary interval in the supplement only if requested, required or consequential. Name whether intervals condition on the pooled matrix or propagate uncertainty. Report any material change in the text.
+
+### Group comparisons
+
+Before comparing paths, verify that the construct, contrast orientation, indicator scope and scale are comparable across groups. Check whether the same studies contribute to multiple groups. Report the estimate of the difference, its uncertainty or the appropriate equality test, and the cells supporting each group. A path-level Wald test applies to the tested coefficient. A moderated indirect association requires a contrast of the complete products with joint uncertainty. See [reporting examples](paired-exemplars.md) for the separation of matrix support, group-specific paths and comparisons.
 
 ### Count moments and restrictions
 

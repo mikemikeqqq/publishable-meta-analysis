@@ -93,6 +93,8 @@ missingness_rules: {}
 required_sections: []
 # Set to true only when the supplied draft contains a full article.
 full_manuscript: null
+# Only if the target journal requests numbered table and figure placement markers.
+allow_placement_markers: false
 planned_tables: []
 planned_figures: []
 planned_appendices: []

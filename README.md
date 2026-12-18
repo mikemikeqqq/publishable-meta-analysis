@@ -4,6 +4,20 @@ A bilingual Codex skill for quantitative evidence synthesis. Start with one ques
 
 [中文分阶段提示词](references/staged-prompts-zh.md) · [PRISMA 流程图提示词](references/prisma-flow-zh.md) · [Excel 编码模板](assets/coding-sheet-template.xlsx) · [Statistical guide](references/statistics-guide.md) · [Manuscript guide](references/manuscript-writing-guide.md)
 
+## 分析、主文与附录
+
+| 工作 | 可调用的技能 | 直接使用的资料 |
+|---|---|---|
+| 元分析全流程及分析核对 | `$publishable-meta-analysis` | [分析样本与模型](references/analysis-reporting.md) · [论文与附录对读](references/paired-exemplars.md) |
+| 撰写或修订主文 | `$meta-analysis-manuscript` | [写作流程](skills/meta-analysis-manuscript/references/authoring.md) · [结果与表格](skills/meta-analysis-manuscript/assets/results-and-exhibits.md) |
+| 编制与核对网络附录 | `$meta-analysis-appendix` | [附录选择](skills/meta-analysis-appendix/references/supplement.md) · [附录表格](skills/meta-analysis-appendix/assets/exhibit-shells.md) |
+
+主技能已包含上述分析、写作和附录指南。两个专项技能可独立使用。需要直接按名称调用时，分别安装仓库 `skills/` 下对应的完整文件夹，或使用相应的独立 ZIP。每个独立文件夹均在顶层包含自己的 `SKILL.md`。只用主技能时可直接指定要完成的章节。
+
+> $meta-analysis-manuscript 以最新作者稿和冻结结果为准，重写引言、结果与理论贡献。让每项结论回应一个具体的文献争议，保留既定模型。
+
+> $meta-analysis-appendix 对读主文与附录，核对关键数字、估计口径和引用目标。只修订附录，列出主文需同步的位置。
+
 ## 安装与使用
 
 下载完整仓库，解压后将目录命名为 `publishable-meta-analysis`。把整个目录放在个人技能目录下，确保 `SKILL.md` 位于这一层。使用 Git 时也可以直接克隆到下方位置。已安装同名技能时先保留自己的修改，避免重复安装。安装位置参见 [Codex 官方说明](https://learn.chatgpt.com/docs/build-skills)。
@@ -59,5 +73,12 @@ python scripts/generate_meta_figures.py predicted assets/predicted-effects-templ
 ```
 
 The example numbers are illustrative. Replace them with checked inputs before reporting results. The tools validate coding sheets, assist with selected conversions, draw figures and flag possible reporting issues. Model estimation requires study-specific analysis code and suitable statistical software. Automated checks cannot establish source validity or publication readiness.
+
+To trace model membership, populate [the blank analysis template](assets/analysis-membership.csv) using the [field rules](references/analysis-reporting.md). For two documents, check references against candidate headings. Review the actual passages and exhibits after the automatic check.
+
+```sh
+python scripts/summarize_analysis_sets.py membership.csv --out coverage.csv
+python skills/meta-analysis-appendix/scripts/check_appendix_links.py manuscript.docx appendix.docx --out links.md
+```
 
 Search coverage depends on authorized access. If an API is used, configure credentials privately outside the repository. Keep study files, API credentials, licensed PDFs and working records out of public commits.

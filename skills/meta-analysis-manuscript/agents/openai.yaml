@@ -1,0 +1,6 @@
+interface:
+  display_name: "Meta-Analysis Manuscript"
+  short_description: "Write and revise theory, results and discussion"
+  default_prompt: "Use $meta-analysis-manuscript to revise my main article against the supplied evidence and journal examples while preserving the approved analysis."
+policy:
+  allow_implicit_invocation: true

@@ -79,6 +79,8 @@ Check for issues that would block submission.
 - Are practical implications conditional and evidence-based?
 - Do limitations state inferential consequences?
 
+Set `allow_placement_markers` to true in the project manifest only when numbered table and figure insertion markers are part of the journal format. Review all other placeholders. Use the appendix checker for Roman numerals, heading inventories and references across separate files.
+
 ## 3. Section-specific audit
 
 ### Abstract
@@ -114,6 +116,11 @@ Check whether advice identifies actor, action, condition, expected outcome, and 
 Check whether limitations are specific to the actual design and linked to remedies.
 
 ## 4. Numerical audit
+
+- Can you account for every change of evidence set between the pooled table, matrix, regression and sensitivity? Match the primary and sensitivity rows to their actual model inputs, with stable study and sample IDs.
+- Does each moderator or group comparison test the exact difference claimed? Are interval levels, tails, stars and p values compatible with the same inferential method?
+- Check all appendix calls against the title and the actual panel, including internal calls after renumbering. An available heading only verifies the identifier. Confirm that the cited cells contain the same relationship and effect type as the sentence.
+
 
 Reconcile the numerical information across documents.
 

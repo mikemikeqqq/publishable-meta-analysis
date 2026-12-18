@@ -1,6 +1,6 @@
 interface:
   display_name: "Publishable Meta-Analysis"
-  short_description: "Search, code, analyze, write and review meta-analyses"
+  short_description: "Analyze evidence and write meta-analyses with appendices"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
   default_prompt: "Use $publishable-meta-analysis for the requested stage of my meta-analysis. Preserve approved coding and models, verify the evidence, and deliver only the requested outputs."

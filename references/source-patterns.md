@@ -15,6 +15,8 @@ Use the supplied current paper, appendices and, where relevant, response letter 
 
 When different examples serve different purposes, apply each to the nominated section. A journal article may set the theoretical standard, another may supply the Results sequence, and an earlier author version may govern table layout. Retain the latest choices about content. Never copy distinctive passages or assume that an example's methods establish current journal rules.
 
+See [worked article and supplement comparisons](paired-exemplars.md) for design-specific choices. Match the project to the role of an exhibit, not its number or location in any one source.
+
 ## Select a design pattern
 
 - **Focused synthesis.** Define a single relationship precisely. Compare operationalizations within its construct boundary and report heterogeneity. One outcome can have multiple measures. The focal result can be complete without a mediation model.

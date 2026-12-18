@@ -1,5 +1,7 @@
 # Manuscript writing guide
 
+For a section-level rewrite use the [authoring workflow](../skills/meta-analysis-manuscript/references/authoring.md) and [exhibit choices](../skills/meta-analysis-manuscript/assets/results-and-exhibits.md). Compare [article and supplement pairs](paired-exemplars.md) where the project calls for a journal model.
+
 ## 1. Decide what the paper changes
 
 Work backward from the strongest supported inference. For each proposed contribution, fill a private row with the closest source, the specific expectation, the unresolved contrast, the model that can address it, the finding and what changes in that expectation. Drop claims that survive only by citing a larger sample, a newer search date or a more elaborate method.
