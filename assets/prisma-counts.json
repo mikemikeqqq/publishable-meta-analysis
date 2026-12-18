@@ -1,0 +1,21 @@
+{
+  "stage": "complete",
+  "title": "PRISMA Flow of Evidence Identification and Selection",
+  "identified_databases": 1000,
+  "identified_other": 50,
+  "removed_duplicates": 200,
+  "removed_other": 0,
+  "screened": 850,
+  "screened_excluded": 600,
+  "reports_sought": 250,
+  "not_retrieved": 5,
+  "full_text_assessed": 245,
+  "full_text_exclusion_reasons": {
+    "Non-empirical": 40,
+    "Wrong construct or context": 70,
+    "Insufficient statistics": 35
+  },
+  "included_reports": 100,
+  "included_studies": 95,
+  "independent_samples": 110
+}

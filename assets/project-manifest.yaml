@@ -1,0 +1,90 @@
+# Copy into the project. Null means undecided or unknown. Empty lists are unfilled.
+project_title: null
+target_journal: null
+review_question: null
+focal_phenomenon: null
+practical_problem: null
+contribution_type: null
+evidence_design: null
+scope:
+  mode: null
+  requested_deliverables: []
+  current_author_version: null
+  companion_versions: []
+  requested_version: null
+  protect: []
+  intentional_omissions: []
+  exemplar_roles: {}
+  fixed_decisions: []
+  open_decisions: []
+  reporting_requirements: []
+unit_of_analysis:
+  record: null
+  publication: null
+  study: null
+  sample: null
+  effect: null
+  relationship: null
+  independent_cluster: null
+  k_definition: null
+  n_definition: null
+search:
+  protocol: null
+  stage: null
+  final_search_date: null
+  databases: []
+  grey_literature: null
+  backward_citation_search: null
+  forward_citation_search: null
+  pending_coverage: []
+  flow_sources: []
+eligibility:
+  publication_level: []
+  sample_level: []
+  relationship_level: []
+  statistic_level: []
+  overlap_rules: []
+  risk_of_bias: null
+effect_size:
+  target_metric: null
+  analysis_scale: null
+  positive_direction: null
+  reference_condition: null
+  special_inclusions: []
+  reliability_correction: null
+  dependence_strategy: null
+  sampling_covariance: null
+  aggregation_unit: null
+analysis:
+  status: null
+  random_effects_estimator: null
+  weights: null
+  uncertainty: null
+  heterogeneity: []
+  publication_bias: []
+  influence: []
+  moderators: []
+  meta_sem: null
+  robustness_models: []
+  models: []
+  # For each model use id, role, target, subset, fixed/free paths, cluster,
+  # scale, estimator, df, interval basis, working N, output and selection history.
+  scenario_settings: []
+  deviations: []
+constructs: {}
+# Map each canonical name to definition, role, aliases, facets, rules and level.
+moderator_families:
+  substantive: []
+  methodological_controls: []
+missingness_rules: {}
+required_sections: []
+# Set to true only when the supplied draft contains a full article.
+full_manuscript: null
+planned_tables: []
+planned_figures: []
+planned_appendices: []
+causal_status_statement: null
+data_version: null
+coding_version: null
+analysis_version: null
+unresolved_risks: []

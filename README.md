@@ -1,2 +1,49 @@
-# publishable-meta-analysis
-A bilingual Codex skill for meta-analysis, from literature search and effect-size coding to MASEM, moderator analysis, manuscript writing and review.
+# Publishable Meta-Analysis
+
+A bilingual Codex skill for quantitative evidence synthesis. Start with one question, one stage or a full review. Use an existing codebook and fitted models, or plan a new analysis.
+
+[中文分阶段提示词](references/staged-prompts-zh.md) · [Excel 编码模板](assets/coding-sheet-template.xlsx) · [Statistical guide](references/statistics-guide.md) · [Manuscript guide](references/manuscript-writing-guide.md)
+
+## 安装与使用
+
+下载完整仓库，解压后将目录命名为 `publishable-meta-analysis`。把整个目录放在个人技能目录下，确保 `SKILL.md` 位于这一层。使用 Git 时也可以直接克隆到下方位置。已安装同名技能时先保留自己的修改，避免重复安装。安装位置参见 [Codex 官方说明](https://learn.chatgpt.com/docs/build-skills)。
+
+```sh
+git clone https://github.com/mikemikeqqq/publishable-meta-analysis.git "$HOME/.agents/skills/publishable-meta-analysis"
+```
+
+在新对话中使用 `$publishable-meta-analysis`，说明本次只需完成哪一步、当前文件版本以及哪些决定已固定。可以直接复制下面的示例。
+
+> $publishable-meta-analysis 请只做第一阶段。按我的研究问题检索并初筛摘要，交付检索日志、逐条决定和阶段性 PRISMA 图。全文获取留到下一阶段。
+
+> $publishable-meta-analysis 保留已确认的编码、模型和估计结果。请对照我提供的期刊范文复审引言和讨论，直接修订薄弱段落，并核对表格和附录的引用。
+
+## Choose a starting point
+
+| Task | Resource |
+|---|---|
+| Define the review and record fixed choices | [Project manifest](assets/project-manifest.yaml) and [analysis plan](assets/analysis-plan-template.md) |
+| Retrieve, screen and document eligibility | [Research workflow](references/research-workflow.md) |
+| Preserve raw statistics, map endpoints and design moderators | [Coding guide](references/coding-and-moderators.md) and [workbook](assets/coding-sheet-template.xlsx) |
+| Choose estimands, assess dependence, interpret MASEM, HLM and predictions | [Statistical guide](references/statistics-guide.md) |
+| Develop a contribution and engage with prior work | [Writing guide](references/manuscript-writing-guide.md) and [source verification](references/reference-integrity.md) |
+| Select exhibits and check supplementary material | [Tables and figures](references/tables-figures-appendices.md) and [review checklist](references/journal-readiness-audit.md) |
+
+A request can be as narrow as the following.
+
+> $publishable-meta-analysis Keep the existing outcome definitions and analysis fixed. Evaluate whether the proposed moderator table identifies a difference between conditions. Give a recommendation without changing any files.
+
+## Optional Python utilities
+
+The writing and research instructions can be used on their own. For checks and plotting, use Python 3.10 or newer in an isolated environment. From the downloaded folder run the following commands.
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/effect_size_converter.py --type r --value 0.25 --n 120
+python scripts/generate_prisma.py assets/prisma-counts.json --out example-flow.svg
+python scripts/generate_meta_figures.py predicted assets/predicted-effects-template.csv --bars --out example-predictions.svg
+```
+
+The example numbers are illustrative. Replace them with checked inputs before reporting results. The tools validate coding sheets, assist with selected conversions, draw figures and flag possible reporting issues. Model estimation requires study-specific analysis code and suitable statistical software. Automated checks cannot establish source validity or publication readiness.
+
+Search coverage depends on authorized access. If an API is used, configure credentials privately outside the repository. Keep study files, API credentials, licensed PDFs and working records out of public commits.

@@ -1,0 +1,51 @@
+{
+  "required_columns": [
+    "publication_id",
+    "sample_id",
+    "effect_id",
+    "predictor",
+    "outcome",
+    "effect_size_type",
+    "effect_size",
+    "n"
+  ],
+  "allowed_effect_size_types": [
+    "r",
+    "correlation",
+    "fisher_z",
+    "z",
+    "t",
+    "f",
+    "d",
+    "g",
+    "or",
+    "odds_ratio",
+    "lnor",
+    "log_odds_ratio"
+  ],
+  "numeric_rules": {
+    "n": {"min": 1, "integer": true},
+    "effect_size": {},
+    "df1": {"min": 1},
+    "sign": {"min": -1, "max": 1, "integer": true},
+    "n1": {"min": 1, "integer": true},
+    "n2": {"min": 1, "integer": true},
+    "df": {"min": 1},
+    "df_error": {"min": 1},
+    "publication_year": {"min": 1900, "max": 2100, "integer": true}
+  },
+  "reliability_columns": ["reliability_x", "reliability_y"],
+  "reliability_missing_warning": 0.3,
+  "dummy_columns": [
+    "published",
+    "student_sample",
+    "cross_sectional",
+    "experimental",
+    "real_exposure"
+  ],
+  "categorical_values": {
+    "source_type": ["journal article", "dissertation", "conference paper", "working paper", "book chapter", "other"],
+    "design": ["cross-sectional", "longitudinal", "experiment", "field experiment", "panel", "secondary data", "other"]
+  },
+  "provenance_columns": ["source_page", "source_table", "source_figure", "source_location"]
+}

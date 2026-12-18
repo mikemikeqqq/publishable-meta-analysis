@@ -1,0 +1,7 @@
+# Optional Python utilities. Use an isolated environment with Python 3.10 or newer.
+matplotlib>=3.7
+numpy>=1.23
+openpyxl>=3.1
+pandas>=2.0
+python-docx>=1.0
+PyYAML>=6.0

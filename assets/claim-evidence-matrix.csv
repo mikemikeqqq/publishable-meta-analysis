@@ -1,0 +1,5 @@
+claim_id,manuscript_section,claim_text,claim_type,source_or_output,status,notes,exact_location,comparator,estimand,scope,paired_discussion_or_intro
+C001,Introduction,[Claim],prior empirical finding,[Source],unverified,,,,,,C004
+C002,Methodology,[Method claim],method,[Method source],unverified,,,,,,
+C003,Results,[Result claim],present-study result,[Output object],unverified,,,,,,
+C004,Discussion,[Interpretive claim],inference,[Results and primary literature],unverified,,,,,,C001
