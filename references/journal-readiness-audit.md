@@ -19,6 +19,7 @@ Run two distinct passes for substantial work. First assess the contribution, lit
 Check for issues that would block submission.
 
 - no reproducible search strategy
+- for new screening, effects without a matching abstract clue and full-text evidence of a primary questionnaire survey or experiment, including reanalysis of secondary data
 - unclear independent-sample definition
 - dependent effect sizes analyzed as independent without correction
 - construct categories that cannot be reproduced

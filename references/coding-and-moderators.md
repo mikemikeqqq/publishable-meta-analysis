@@ -21,6 +21,20 @@ Follow the user's workbook where one exists. The bundled `../assets/coding-sheet
 
 A report may describe multiple studies. A study may contain multiple samples. Multiple reports can draw on one sample. Preserve local identifiers and assign globally unique stable sample and effect keys. Check near-duplicates, overlapping periods, multi-arm comparisons, repeated measures and shared controls before counting.
 
+## Document the study design before extraction
+
+Use the following fields in the bundled workbook. For a different workbook, map equivalent fields in a working copy. Keep source records for exclusions and unresolved decisions.
+
+| Sheet | Evidence for an effect entering analysis |
+|---|---|
+| `screening` | Link by `PaperID`. Keep the abstract in `Abstract`, the authors' relevant method wording in `Reason`, and `advance` or `进入全文获取阶段` in `Screening decision` for a positive screen. |
+| `eligibility` | Link by `PaperID` and `StudyID`. Record who collected the data and the questionnaire or manipulation procedure in `Notes`, with a page or section in `Source location`. For verified studies, enter `1` in `Original empirical study` and `Full text assessed`. Use `primary survey` or `primary experiment` in `Design`. Mark `Coding status` as `ready` or `可进入编码` only after the design and other eligibility checks pass. |
+| `effect_sizes` | Carry the matching IDs and verified `design` code into each eligible row. Preserve subtypes in `raw_extraction` under `Design Type`. Classify an experiment with questionnaire outcomes as `primary experiment` for the manipulated contrast. Count each effect once. |
+
+A primary survey requires new questionnaire responses. A primary experiment requires a manipulation and comparison carried out for the study. Exclude secondary data even if originally collected by survey or experiment. Separate mixed studies and verify the source of the specific effect. Withhold inseparable estimates. For decisions and examples see `research-workflow.md`.
+
+The bundled validator checks the two design codes and study IDs. For a workbook containing screening or eligibility logs it also checks the linked evidence fields. For standalone analysis files, check the two source records separately. Always read the passages to verify their meaning. A filled field alone cannot establish eligibility.
+
 ## Extract before assigning theoretical roles
 
 - Preserve titles, first author, publication type, journal, year, design, country and reported demographic categories. Distinguish enrollment from the analytic N for each estimate.

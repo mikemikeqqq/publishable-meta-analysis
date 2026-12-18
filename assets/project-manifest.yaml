@@ -39,6 +39,14 @@ search:
   pending_coverage: []
   flow_sources: []
 eligibility:
+  # Apply to new screening. Preserve the actual scope of completed analyses.
+  study_design:
+    allowed: ["primary survey", "primary experiment"]
+    require_abstract_clue: true
+    require_full_text_confirmation: true
+    exclude_secondary_data: true
+    unresolved: pending
+    mixed_reports: eligible_components_only
   publication_level: []
   sample_level: []
   relationship_level: []

@@ -11,7 +11,8 @@
   "not_retrieved": 5,
   "full_text_assessed": 245,
   "full_text_exclusion_reasons": {
-    "Non-empirical": 40,
+    "Secondary data": 25,
+    "Other ineligible design": 15,
     "Wrong construct or context": 70,
     "Insufficient statistics": 35
   },

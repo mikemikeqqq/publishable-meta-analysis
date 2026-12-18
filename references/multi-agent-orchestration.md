@@ -19,7 +19,7 @@ Owns the review question, construct system, conceptual framework, contribution m
 
 ### Search and screening analyst
 
-Owns search strings, search log, deduplication, screening decisions, PRISMA counts, and excluded-study reasons.
+Owns search strings, search log, deduplication, screening decisions, PRISMA counts, and excluded-study reasons. For new screening, pass the abstract clue and full-text location verifying each primary survey or experiment to the coder. Separate secondary data and unresolved studies from eligible evidence.
 
 ### Construct and coding analyst
 

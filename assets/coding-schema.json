@@ -1,6 +1,8 @@
 {
   "required_columns": [
     "publication_id",
+    "study_id",
+    "design",
     "sample_id",
     "effect_id",
     "predictor",
@@ -45,7 +47,9 @@
   ],
   "categorical_values": {
     "source_type": ["journal article", "dissertation", "conference paper", "working paper", "book chapter", "other"],
-    "design": ["cross-sectional", "longitudinal", "experiment", "field experiment", "panel", "secondary data", "other"]
+    "design": ["primary survey", "primary experiment"]
   },
+  "strict_categories": ["design"],
+  "check_study_logs": true,
   "provenance_columns": ["source_page", "source_table", "source_figure", "source_location"]
 }

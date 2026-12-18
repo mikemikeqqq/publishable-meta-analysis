@@ -1,6 +1,6 @@
 ---
 name: publishable-meta-analysis
-description: Design, execute, critique, or write a quantitative meta-analysis in English or Chinese (元分析、荟萃分析). Use for staged literature searches, screening and PRISMA, PDF retrieval, statistics checks, Excel coding, construct aggregation, effect-size integration, dependence, heterogeneity, bias and influence, meta-SEM/MASEM, HLM or meta-regression, predicted effects, tables, conceptual figures, appendices, journal revisions and reviewer responses. Supports a single question, a locked analysis, or a complete evidence synthesis across research fields.
+description: Design, run, review or write a meta-analysis in English or Chinese (元分析、荟萃分析). Screen primary questionnaire surveys and experiments using abstract and full-text evidence. Exclude secondary data. Use for literature search, PRISMA, PDF retrieval, coding, construct mapping, effect-size integration, dependence, bias, meta-SEM/MASEM, HLM, meta-regression, predictions, tables, figures, appendices and journal revisions. Preserve approved analyses.
 ---
 
 # Publishable Meta-Analysis
@@ -29,6 +29,15 @@ For a short task, use a compact internal record. For a project, adapt `assets/pr
 3. Map each model to the relationship it estimates. Distinguish a pooled contrast, conditional direct path, specific indirect effect, moderator coefficient and predicted effect. If HLM targets the overall predictor–outcome contrast, keep it there. Fit other paths only within the agreed design.
 4. Separate fixed choices, proposals, planned analyses, completed analyses and exploratory checks. In writing mode preserve the approved sample, coding, aggregation, models and primary inference. A requested sensitivity changes only its named assumption. Do not promote it to the main analysis. Flag substantive contradictions privately and withhold unsupported claims. Never invent or silently repair a result.
 5. Keep data, PDFs, credentials, private paths and working notes out of shared templates, public repositories and submission files. Use authorized sources and local credential configuration. Never print keys or store them in queries, logs or attachments meant for sharing.
+
+## Screen primary surveys and experiments
+
+For new evidence selection, apply both checks below before coding an effect. They also apply to candidate lists supplied directly for extraction. Preserve previously locked analyses when the task is writing or review. Flag conflicts separately.
+
+1. **Abstract.** Find a clue that the authors administered a questionnaire or conducted an experiment with participants. Record the relevant wording. A claim of empirical work, a sample size or a statistical method alone is insufficient. Keep missing or unclear abstracts pending, outside the eligible set. Exclude clearly ineligible designs.
+2. **Full text.** Match the clue to the study's methods. Verify original responses to structured questions or a researcher-imposed manipulation and comparison. Record the data source, procedure and page or section. Resolve contradictions before inclusion. Check the remaining scope and statistical criteria separately.
+
+Exclude secondary analyses even when the original dataset came from a survey or experiment. In mixed reports, retain only separable effects from qualifying studies. Never use an eligible component to admit another dataset or an inseparable pooled estimate. See `references/research-workflow.md` for examples and `references/coding-and-moderators.md` for recording decisions.
 
 ## Select the relevant guidance
 

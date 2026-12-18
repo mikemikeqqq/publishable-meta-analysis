@@ -6,6 +6,8 @@ Status, date, data version, author-approved decisions and remaining choices. Dis
 
 ## 2. Unit of analysis and sample independence
 
+For new screening, require an abstract clue and full-text verification of a primary questionnaire survey or participant experiment. Record the data source and method location per study. Exclude secondary data and other designs. Specify how to resolve missing evidence, mixed samples and nonseparable estimates before extraction.
+
 ## 3. Construct and relationship definitions
 
 ## 4. Target effect, contrast, positive direction, conversion hierarchy and variance

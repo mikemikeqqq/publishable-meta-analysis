@@ -16,7 +16,8 @@ import pandas as pd
 def load_table(path: Path, sheet: str | int | None = None) -> pd.DataFrame:
     suffix = path.suffix.lower()
     if suffix in {".xlsx", ".xlsm", ".xls"}:
-        return pd.read_excel(path, sheet_name=sheet if sheet is not None else 0)
+        return pd.read_excel(path, sheet_name=sheet if sheet is not None else 0,
+                             dtype={"publication_id": str, "study_id": str})
     if suffix == ".csv":
         return pd.read_csv(path)
     if suffix in {".tsv", ".txt"}:
@@ -26,6 +27,59 @@ def load_table(path: Path, sheet: str | int | None = None) -> pd.DataFrame:
 
 def is_blank(value: Any) -> bool:
     return pd.isna(value) or (isinstance(value, str) and not value.strip())
+
+
+def check_study_logs(path: Path, effects: pd.DataFrame) -> tuple[list[str], list[str]]:
+    """Check the bundled workbook's links. A reader must verify the actual passages."""
+    separate = "Check abstract and full-text evidence in the separate screening and eligibility records."
+    if path.suffix.lower() not in {".xlsx", ".xlsm", ".xls"}:
+        return [], [separate]
+    with pd.ExcelFile(path) as book:
+        required = {
+            "screening": ["PaperID", "Abstract", "Reason", "Screening decision"],
+            "eligibility": ["PaperID", "StudyID", "Design", "Notes", "Source location", "Coding status",
+                            "Original empirical study", "Full text assessed"],
+        }
+        if not set(required).intersection(book.sheet_names):
+            return [], [separate]
+        logs = {}
+        for name, fields in required.items():
+            if name not in book.sheet_names:
+                return [f"Missing linked worksheet `{name}`."], []
+            log = book.parse(name, dtype=str, keep_default_na=False)
+            missing = [c for c in fields if c not in log.columns]
+            if missing:
+                return [f"Missing fields on `{name}`: " + ", ".join(missing)], []
+            logs[name] = log[fields].apply(lambda col: col.str.strip())
+
+    def documented(series: pd.Series) -> pd.Series:
+        return ~series.str.lower().isin({"", "-", "?", "na", "n/a", "nr", "none", "unclear", "pending",
+                                        "unknown", "not reported", "待核", "待确认", "不明", "未报告"})
+
+    screened = logs["screening"]
+    advanced = screened["Screening decision"].str.lower().isin({"advance", "进入全文获取阶段"})
+    with_clue = documented(screened["Abstract"]) & documented(screened["Reason"])
+    reports = set(screened.loc[advanced & with_clue, "PaperID"])
+
+    studies = logs["eligibility"]
+    ready = studies["Coding status"].str.lower().isin({"ready", "可进入编码"})
+    yes = {"1", "yes", "true", "是"}
+    original = studies["Original empirical study"].str.lower().isin(yes)
+    assessed = studies["Full text assessed"].str.lower().isin(yes)
+    located = documented(studies["Notes"]) & documented(studies["Source location"])
+    keys = ["PaperID", "StudyID", "Design"]
+    unique = ~studies.duplicated(keys[:2], keep=False)
+    verified = set(studies.loc[ready & original & assessed & located & unique, keys].itertuples(index=False, name=None))
+
+    errors = []
+    for row, (paper, study, design) in enumerate(
+        effects[["publication_id", "study_id", "design"]].itertuples(index=False, name=None), start=2
+    ):
+        if str(paper).strip() not in reports:
+            errors.append(f"Row {row} lacks a positive abstract screen with the abstract and method clue.")
+        if (str(paper).strip(), str(study).strip(), str(design).strip()) not in verified:
+            errors.append(f"Row {row} lacks a unique study cleared for coding with matching design and full-text evidence.")
+    return errors, []
 
 
 def md_table(df: pd.DataFrame, max_rows: int = 25) -> str:
@@ -159,12 +213,14 @@ def validate(df: pd.DataFrame, schema: dict[str, Any]) -> tuple[list[str], list[
             if bad.any():
                 errors.append(f"Dummy moderator `{col}` has {int(bad.sum())} value(s) other than 0 or 1.")
 
+    strict = set(schema.get("strict_categories", []))
     for col, allowed in schema.get("categorical_values", {}).items():
         if col in df.columns:
             normalized = df[col].dropna().astype(str).str.strip()
             bad = ~normalized.isin(allowed)
             if bad.any():
-                warnings.append(f"Column `{col}` contains unrecognized value(s): {', '.join(sorted(normalized[bad].unique()))}")
+                issues = errors if col in strict else warnings
+                issues.append(f"Column `{col}` contains unrecognized value(s): {', '.join(sorted(normalized[bad].unique()))}")
 
     provenance_cols = [c for c in schema.get("provenance_columns", []) if c in df.columns]
     if provenance_cols:
@@ -243,9 +299,14 @@ def main() -> int:
         schema = json.loads(args.schema.read_text(encoding="utf-8"))
         df = load_table(args.input, args.sheet)
         errors, warnings, details, summary = validate(df, schema)
+        if schema.get("check_study_logs") and not errors:
+            log_errors, log_warnings = check_study_logs(args.input, df)
+            errors.extend(log_errors)
+            warnings.extend(log_warnings)
         report = build_report(args.input, errors, warnings, details, summary)
         args.out.write_text(report, encoding="utf-8")
-        print(f"Wrote {args.out} ({'FAIL' if errors else 'PASS'})")
+        status = "FAIL" if errors else ("PASS WITH WARNINGS" if warnings else "PASS")
+        print(f"Wrote {args.out} ({status})")
         return 2 if errors else 0
     except Exception as exc:
         print(f"Validation failed: {exc}", file=sys.stderr)

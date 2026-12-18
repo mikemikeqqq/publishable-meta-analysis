@@ -102,6 +102,26 @@ Define eligibility separately at each level.
 3. **Relationship level** focal constructs and direction of association.
 4. **Statistic level** sufficient information to calculate the target effect size and sampling variance.
 
+### Study design and data source
+
+Only primary questionnaire surveys and participant experiments qualify. Keep the search broad enough to retrieve papers that describe their procedures without using these exact terms. Apply the following checks to every record, including grey literature and citation-search results.
+
+1. **Screen the abstract.** Record wording about the authors' own data collection. Respondents completing scales, participants rating questionnaire items, or participants assigned to distinct conditions are useful clues. A literature survey, a proposed experiment, a cited study, the words “empirical” or “field study,” an N, SEM, regression or a p value alone do not establish the design. Advance a plausible primary study for full-text assessment. Exclude reports that clearly use only ineligible methods. If the abstract is missing or vague, seek the complete abstract and keep the record pending until resolved. Do not count a candidate as included.
+2. **Read the methods for each study.** Trace the sample, who collected the data, when and for what purpose. For a questionnaire survey, verify how participants were recruited and how structured responses were obtained for this study. For an experiment, identify the intervention or manipulation, its comparison across or within participants, and the response measured. An original field experiment can measure observed behavior. An experiment need not include a questionnaire. Record a page or section supporting the decision.
+3. **Reconcile both sources.** The abstract may summarize several studies. Link its design clue to the relevant component before admitting it. Full-text evidence of secondary use overrides suggestive abstract language. Hold unresolved discrepancies outside the eligible set. At closeout, distinguish unresolved cases from confirmed ineligible designs. Record a documented disposition for each assessed report.
+4. **Check the estimate.** Require a separable effect from an eligible component before quantitative synthesis. Apply the topic, population, construct, overlap and statistical criteria independently. Keep a mixed report once if it contributes at least one eligible study. Record excluded components in the study log without counting that report again as a full-text exclusion.
+
+| Evidence in the abstract and methods | Decision on design |
+|---|---|
+| Respondents completed scales. A panel provider recruited participants for a new questionnaire fielded by the authors. | Eligible primary survey. |
+| Two experiments are reported. Participants saw different displays assigned by the research team, with clicks measured during the intervention. | Eligible primary experiments. |
+| The abstract mentions a survey or an experiment. The authors reanalyzed an existing national survey, past panel waves or archived experimental data. | Exclude secondary data, even when the original design would qualify. |
+| Researchers analyzed pre-existing transactions, reviews, scraped posts, platform logs or administrative records. | Exclude secondary data, including analyses labeled natural experiments. |
+| Interviews, focus groups, passive observation, content analysis, modeling or computer simulations supply all outcomes. | Exclude other designs. |
+| A report combines archival sales with a new experiment identified in the abstract. | Retain only the separately reported experimental effects. Exclude the archival effects and any inseparable combined estimate. |
+
+Distinguish a new study's original responses from secondary outcomes linked to those responses. An external country index used solely as a moderator does not change the source of a primary effect. The rule concerns evidence entering the synthesis. Background citations and methodological precedents may use other designs.
+
 ### Exclusion taxonomy
 
 Use mutually exclusive primary reasons at full-text screening. Adapt their priority to the protocol.
@@ -111,14 +131,15 @@ Use mutually exclusive primary reasons at full-text screening. Adapt their prior
 3. wrong population or context
 4. wrong focal construct
 5. wrong outcome
-6. wrong design
-7. insufficient statistics
-8. overlapping sample retained elsewhere
-9. other, with explanation.
+6. secondary data or reanalysis of an existing dataset
+7. other ineligible design
+8. insufficient statistics
+9. overlapping sample retained elsewhere
+10. other, with explanation.
 
 Assign one primary reason to each assessed, excluded report. Keep reports not retrieved in the retrieval stage. Keep pending decisions separate from exclusions. Record counts per source, including export limits, within-source and cross-source duplicates, and the link from retained records to reports. Reconcile each flow from actual decisions. For staged work, see `staged-prompts-zh.md` and `tables-figures-appendices.md`.
 
-When asked to check statistical availability first, identify usable statistics in each eligible study without prematurely filtering endpoints. Preserve empirical eligibility separately from eligibility for coding and eligibility for each quantitative synthesis. Never report a completed search, double screening, author contact or protocol registration without evidence.
+When the request focuses on statistical availability, first verify the design and original data source, then identify usable statistics without prematurely filtering endpoints. Preserve empirical eligibility separately from eligibility for coding and eligibility for each quantitative synthesis. Never report a completed search, double screening, author contact or protocol registration without evidence.
 
 ### Overlapping samples
 
