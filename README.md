@@ -2,7 +2,28 @@
 
 A bilingual Codex skill for quantitative evidence synthesis. Start with one question, one stage or a full review. Use an existing codebook and fitted models, or plan a new analysis.
 
-[中文分阶段提示词](references/staged-prompts-zh.md) · [PRISMA 流程图提示词](references/prisma-flow-zh.md) · [Excel 编码模板](assets/coding-sheet-template.xlsx) · [Statistical guide](references/statistics-guide.md) · [Manuscript guide](references/manuscript-writing-guide.md)
+[22 条独立提示词](references/staged-prompts-zh.md) · [网页版文件](assets/staged-prompts-zh.html) · [PRISMA 流程图提示词](references/prisma-flow-zh.md) · [Excel 编码模板](assets/coding-sheet-template.xlsx) · [Statistical guide](references/statistics-guide.md) · [Manuscript guide](references/manuscript-writing-guide.md)
+
+## 22 个阶段独立调用
+
+从[分阶段提示词](references/staged-prompts-zh.md)复制任一段，替换【】并附上相应材料。也可以直接指定编号或任务名。已有分析结果时可以直接从 20 写主文、21 写附录，或用 22 同步复审两份文件。每条附英文写法示例、文献出处和适用范围。范文只指导写法，当前研究的依据须逐项核实。
+
+| 阶段 | 任务 | 可单独运行的例子 |
+|---|---|---|
+| 01–03 | 检索初筛、全文获取、资格与统计量核查 | 只获取候选全文，保留原有筛选决定 |
+| 04–07 | 理论与编码本、原始提取、构念归并、效应换算与样本 | 只核对每个模型使用的独立样本 |
+| 08–12 | 整合、稳健性、Meta-SEM、HLM、条件预测 | 对指定关系做 HLM，保留其余模型 |
+| 13 | PRISMA 流程图 | 在任何阶段更新已知节点 |
+| 14–18 | 引言、假设、方法、结果、讨论 | 只改讨论，回应引言中的关键文献 |
+| 19–22 | 图表、完整主文、网络附录、联合定稿 | 只写附录，主文保持原样 |
+
+> $publishable-meta-analysis 只给我第 10 阶段的提示词，暂不运行分析。
+
+> $publishable-meta-analysis 执行第 17 阶段。按已确认的结果写 Results，不改模型或编码。
+
+> $publishable-meta-analysis 执行第 21 阶段。只修改 Web Appendix，另列主文需同步的交叉引用。
+
+下载仓库后，在浏览器中打开 [assets/staged-prompts-zh.html](assets/staged-prompts-zh.html) 即可搜索、编辑和复制。GitHub 文件页显示源代码。页内的项目设置只在当前页面生效。也可以从技能目录运行 `python scripts/stage_prompt.py --list` 查看目录或 `python scripts/stage_prompt.py 17` 输出单条提示词。这两个命令只读取本地文件。
 
 ## 一个技能覆盖整个元分析项目
 

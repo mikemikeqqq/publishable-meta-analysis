@@ -1,6 +1,6 @@
 ---
 name: publishable-meta-analysis
-description: Plan, run, check or write a meta-analysis in English or Chinese (元分析、荟萃分析、主文、网络附录). Use for a single stage or a complete project, including literature search, screening, PRISMA, coding, effect-size integration, meta-SEM/MASEM, HLM, predictions, journal manuscripts, web appendices, exhibits and reviewer responses. Screen broadly and confirm primary surveys or experiments at full text. Respect fixed analyses.
+description: Plan, run, check or write a meta-analysis in English or Chinese (元分析、荟萃分析、主文、网络附录). Use for 22 standalone stages (分阶段提示词) or a complete project, including literature search, screening, PRISMA, coding, effect-size integration, meta-SEM/MASEM, HLM, predictions, journal manuscripts, web appendices, exhibits and reviewer responses. Screen broadly and confirm primary surveys or experiments at full text. Respect fixed analyses.
 ---
 
 # Publishable Meta-Analysis
@@ -48,9 +48,27 @@ Use the requested scope to decide where to start. Each task works independently.
 - **Appendix only.** Start with the article's claims and the journal's requirements. Select only useful modules, with stable identifiers and self-contained notes. Check each main-text call against the actual heading, panel, estimate and model. Keep the manuscript unchanged and list any consequential wording changes separately.
 - **Combined project.** Carry the same analysis IDs, construct labels, sample bases and effect directions through the requested stages. Draft from the approved results. Make important sensitivity changes visible in the article. After renumbering, reconcile both files in both directions and inspect the rendered outputs. A request to write both documents does not by itself authorize reanalysis.
 
+## Use the 22 independent stages
+
+The canonical Chinese prompt library is `references/staged-prompts-zh.md`. For a requested stage number or name, read that numbered section and the relevant guidance below. A number such as 7 means 07. If an older number conflicts with an explicit task name, follow the named task and mention its current number. Apply the user's scope, files and fixed decisions first. Never assume that earlier stages are complete or that they must be run.
+
+| Stage | Task |
+|---|---|
+| 01 · 02 · 03 | Search and abstract screening · retrieve full texts · assess eligibility and statistics |
+| 04 · 05 · 06 · 07 | Theory and codebook · extract and appraise · map constructs and moderators · convert effects and identify analysis sets |
+| 08 · 09 · 10 · 11 · 12 | Integration and heterogeneity · diagnostics and sensitivity · meta-SEM · HLM · conditional predictions |
+| 13 | PRISMA diagram at any stage |
+| 14 · 15 · 16 · 17 · 18 | Introduction · hypotheses · Methods · Results · Discussion |
+| 19 · 20 · 21 · 22 | Exhibits · full manuscript · web appendix · joint review and revision |
+
+- For “给我第 10 阶段的提示词” or a prompt-editing request, return or adapt only the requested prompt blocks. For “执行第 10 阶段” or a substantive work request, carry out the requested work using the supplied inputs. Complete only named stages, in the requested order. A request for advice, a single figure or a single file retains that scope.
+- For an individual prompt, look up the heading beginning with `## NN` or optionally run `python scripts/stage_prompt.py 10` from the skill folder. The offline copy interface is `assets/staged-prompts-zh.html`. Neither tool executes an analysis.
+- The 22 prompts include examples and source pointers outside their copy blocks. Use these as writing guidance. Verify original sources before citing them. Adopt published claims, sample rules and method choices only when the evidence and the actual project warrant them.
+- Supply a brief, literature-grounded reason for consequential choices. Usually one or two sentences suffice. Place the citation next to the claim it supports. Keep methodological explanations, uncertainty and consequential sensitivity findings in their appropriate sections. Keep operational notes and unresolved author questions separate from submission prose.
+
 ## Select the relevant guidance
 
-Load only what the task requires. The Chinese prompt library offers copyable requests with optional settings. Run a stage when asked to execute it. A request to edit or supply prompts does not initiate a search or analysis.
+Load only what the current task requires.
 
 | Need | Read |
 |---|---|
