@@ -1,6 +1,0 @@
-interface:
-  display_name: "Meta-Analysis Appendix"
-  short_description: "Build web appendices and check manuscript links"
-  default_prompt: "Use $meta-analysis-appendix to prepare the necessary supplementary exhibits from my verified results and check the main-text references."
-policy:
-  allow_implicit_invocation: true

@@ -1,9 +1,9 @@
 interface:
   display_name: "Publishable Meta-Analysis"
-  short_description: "Analyze evidence and write meta-analyses with appendices"
+  short_description: "Plan, analyze and write meta-analyses and web appendices"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
-  default_prompt: "Use $publishable-meta-analysis for the requested stage of my meta-analysis. Preserve approved coding and models, verify the evidence, and deliver only the requested outputs."
+  default_prompt: "Use $publishable-meta-analysis for my requested analysis, manuscript, appendix or full review. Preserve approved coding and models, verify the evidence, and deliver only the requested outputs."
 policy:
   products:
     - "chatgpt"

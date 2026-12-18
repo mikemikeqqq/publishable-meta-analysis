@@ -1,5 +1,7 @@
 # Deciding what belongs in a web appendix
 
+Use the [exhibit map](../assets/exhibit-map.csv) for a substantial revision. Record each call, target heading and exact source before changing the numbering. Follow the [table and figure guidance](tables-figures-appendices.md) for display rules.
+
 ## Start with the claims
 
 Read the requested main text and approved outputs. For each claim, identify its design, comparison, evidence unit, model version and exact output. Decide what the reader needs in the article before selecting appendices. Reuse the current numbering and the author's intentional omissions. Adapt a journal exemplar only where the inference and inputs match. Avoid automatically restoring deleted search strategies, model variants, hypothesis checklists or outlier tables.

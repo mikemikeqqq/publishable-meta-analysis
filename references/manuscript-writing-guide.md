@@ -1,6 +1,6 @@
 # Manuscript writing guide
 
-For a section-level rewrite use the [authoring workflow](../skills/meta-analysis-manuscript/references/authoring.md) and [exhibit choices](../skills/meta-analysis-manuscript/assets/results-and-exhibits.md). Compare [article and supplement pairs](paired-exemplars.md) where the project calls for a journal model.
+For a section-level rewrite use the [authoring workflow](authoring.md) and [exhibit choices](../assets/results-and-exhibits.md). Compare [article and supplement pairs](paired-exemplars.md) where the project calls for a journal model.
 
 ## 1. Decide what the paper changes
 

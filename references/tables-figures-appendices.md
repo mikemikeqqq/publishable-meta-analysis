@@ -88,7 +88,7 @@ Use deterministic plotting from verified data. The templates contain illustrativ
 
 ## 4. Supplement and final check
 
-Choose relevant modules with the [web appendix guide](../skills/meta-analysis-appendix/references/supplement.md) and [exhibit shells](../skills/meta-analysis-appendix/assets/exhibit-shells.md). The reference checker is described there. Use it for identifiers and candidate headings, then verify the actual model, quantities and interpretation.
+Choose relevant modules with the [web appendix guide](supplement.md) and [exhibit shells](../assets/exhibit-shells.md). The reference checker is described there. Use it for identifiers and candidate headings, then verify the actual model, quantities and interpretation.
 
 Choose the smallest set that permits evaluation and reproduction. Put search information, included-study identifiers, coding rules, matrix coverage, diagnostic details and requested sensitivities where they are actually available, including a permitted repository. Respect deliberate deletions. Flag a reporting gap privately if no accessible location remains. Never state that a removed file or section is available.
 

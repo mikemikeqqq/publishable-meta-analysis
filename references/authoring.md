@@ -1,5 +1,7 @@
 # Writing a meta-analysis as an argument
 
+Use the [argument map](../assets/argument-map.csv) to pair each disputed prior claim with the current test and Discussion inference. When both files are in scope, connect the same claim IDs to the [supplement](supplement.md).
+
 ## Scope and evidence
 
 Start with the author's latest draft and decisions. Identify which source governs text, methods, numbers and layout. If the request is for a section, change only that section and check dependencies. Review an existing article by identifying the most consequential objection first, its consequence for interpretation and a specific repair. For a rewrite, put the repair in the prose.

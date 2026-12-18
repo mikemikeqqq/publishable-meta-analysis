@@ -1,6 +1,6 @@
 ---
 name: publishable-meta-analysis
-description: Design, run, review or write a meta-analysis in English or Chinese (元分析、荟萃分析). Retain plausible records even with sparse or missing abstracts. Verify primary surveys or experiments at full text and exclude secondary data. Use for literature search, PRISMA, PDF retrieval, coding, construct mapping, effect-size integration, dependence, bias, meta-SEM/MASEM, HLM, meta-regression, predictions, manuscripts, exhibits, web appendices and journal revisions. Preserve approved analyses.
+description: Plan, run, check or write a meta-analysis in English or Chinese (元分析、荟萃分析、主文、网络附录). Use for a single stage or a complete project, including literature search, screening, PRISMA, coding, effect-size integration, meta-SEM/MASEM, HLM, predictions, journal manuscripts, web appendices, exhibits and reviewer responses. Screen broadly and confirm primary surveys or experiments at full text. Respect fixed analyses.
 ---
 
 # Publishable Meta-Analysis
@@ -39,19 +39,28 @@ For new evidence selection, apply both checks below before coding an effect. The
 
 Exclude secondary analyses even when the original dataset came from a survey or experiment. In mixed reports, retain only separable effects from qualifying studies. Never use an eligible component to admit another dataset or an inseparable pooled estimate. See `references/research-workflow.md` for examples and `references/coding-and-moderators.md` for recording decisions.
 
+## Connect analysis, manuscript and appendix
+
+Use the requested scope to decide where to start. Each task works independently.
+
+- **Analysis only.** Match each estimand to its evidence set. Track contributing samples, effect IDs, fitted units and inference clusters. Prepare verified results and explain material changes across specifications without rewriting the article.
+- **Manuscript only.** Map each theoretical dispute to a test and the corresponding Discussion inference. Use `assets/results-and-exhibits.md` to choose exhibits. Keep only sections supported by the study. Preserve the approved models and point to verified appendix content. Report suggested changes to the supplement separately.
+- **Appendix only.** Start with the article's claims and the journal's requirements. Select only useful modules, with stable identifiers and self-contained notes. Check each main-text call against the actual heading, panel, estimate and model. Keep the manuscript unchanged and list any consequential wording changes separately.
+- **Combined project.** Carry the same analysis IDs, construct labels, sample bases and effect directions through the requested stages. Draft from the approved results. Make important sensitivity changes visible in the article. After renumbering, reconcile both files in both directions and inspect the rendered outputs. A request to write both documents does not by itself authorize reanalysis.
+
 ## Select the relevant guidance
 
 Load only what the task requires. The Chinese prompt library offers copyable requests with optional settings. Run a stage when asked to execute it. A request to edit or supply prompts does not initiate a search or analysis.
 
 | Need | Read |
 |---|---|
-| 分阶段提示词、联合检索、全文、编码、构念归并、整合、MASEM、HLM、预测 | `references/staged-prompts-zh.md` |
+| 分阶段提示词、检索、筛选、编码、分析、主文写作、附录编制与联查 | `references/staged-prompts-zh.md` |
 | Search protocol, eligibility, overlap, extraction, agreement and provenance | `references/research-workflow.md` |
 | Coding fields, moderator definitions, missing values and contextual indicators | `references/coding-and-moderators.md` |
 | Effect-size conversion, pooling, diagnostics, model choice or interpretation | `references/statistics-guide.md` |
 | Evidence sets, cell counts, moderator subsets and comparisons | `references/analysis-reporting.md` and `assets/analysis-membership.csv` |
-| Main article, theoretical contribution and literature dialogue | `references/manuscript-writing-guide.md` and `skills/meta-analysis-manuscript/references/authoring.md` |
-| Web appendix selection, cross-references and supplementary tables | `skills/meta-analysis-appendix/references/supplement.md` and `skills/meta-analysis-appendix/assets/exhibit-shells.md` |
+| Main article, theoretical contribution and literature dialogue | `references/manuscript-writing-guide.md` and `references/authoring.md` |
+| Web appendix selection, cross-references and supplementary tables | `references/supplement.md` and `assets/exhibit-shells.md` |
 | Choosing where to report each analysis using published examples | `references/paired-exemplars.md` |
 | Matching an exemplar and deciding what belongs in the article | `references/source-patterns.md` |
 | PRISMA 2020 flow chart, phased updates and count checks | `references/prisma-flow-zh.md` (copyable prompt) and the PRISMA section in `references/tables-figures-appendices.md` |
@@ -75,7 +84,7 @@ Load only what the task requires. The Chinese prompt library offers copyable req
 
 - In critique, be direct about identification, overlap, evidence and the consequence for publication. In a manuscript, state supported conclusions precisely and positively. Put material design boundaries and proposed tests together in Limitations and Future Research. Keep essential methods and uncertainty with the results.
 - Use established constructs and verified literature. Explain what prior studies disagree about, what the synthesis distinguishes and how each result revises a specific claim. Revisit those studies in the Discussion. Use `assets/claim-evidence-matrix.csv` for complex revisions.
-- Map each disputed prior prediction to the actual test and the corresponding Discussion contribution. If needed, use `skills/meta-analysis-manuscript/assets/argument-map.csv`. Use `skills/meta-analysis-appendix/assets/exhibit-map.csv` for the callout, heading, evidence and decision that each supplement supports. Check the target content even if its label matches.
+- Map each disputed prior prediction to the actual test and the corresponding Discussion contribution. If needed, use `assets/argument-map.csv`. Use `assets/exhibit-map.csv` for the callout, heading, evidence and decision that each supplement supports. Check the target content even if its label matches.
 - Adapt `assets/manuscript-outline.md` to the journal and exemplar. Prefer a concise, finding-led abstract unless reporting rules require numbers. With all four analyses, a useful Results sequence is *Effect size integration*, *Meta-SEM results*, *HLM results*, *Prediction of effect sizes*. Omit inapplicable sections. Avoid a repeated list of research questions.
 - Use compact, editable, single-spaced tables without color or shading. Default to 12 pt Times New Roman for English and 12 pt SimSun for Chinese. Use monochrome conceptual and statistical figures. For PRISMA use the two-column study selection layout with a yellow header, blue stage labels and pending downstream nodes. Separate an uncluttered conceptual framework from a coefficient diagram. Each supplement should answer a specific reproducibility or sensitivity question.
 
@@ -91,7 +100,7 @@ python scripts/generate_meta_figures.py forest study-estimates.csv --out forest.
 python scripts/generate_meta_figures.py funnel study-estimates.csv --out funnel.svg
 python scripts/generate_meta_figures.py predicted model-predictions.csv --out predictions.svg
 python scripts/summarize_analysis_sets.py membership.csv --out coverage.csv
-python skills/meta-analysis-appendix/scripts/check_appendix_links.py manuscript.docx appendix.docx --out links.md
+python scripts/check_appendix_links.py manuscript.docx appendix.docx --out links.md
 python scripts/audit_manuscript.py manuscript.docx --manifest project.yaml --out manuscript-audit.md
 ```
 
