@@ -19,7 +19,7 @@ Owns the review question, construct system, conceptual framework, contribution m
 
 ### Search and screening analyst
 
-Owns search strings, search log, deduplication, screening decisions, PRISMA counts, and excluded-study reasons. Advance relevant abstracts on any empirical clue, including a sample size or SEM alone, unless clearly ineligible. Pass the report-level clue and each study’s full-text evidence to the coder. Separate secondary data and unresolved studies from eligible evidence.
+Owns search strings, search log, deduplication, screening decisions, PRISMA counts, and excluded-study reasons. Advance potentially relevant reports unless clearly ineligible, including those without abstracts. Pass the screening rationale and each study’s full-text evidence to the coder. Separate secondary data and unresolved studies from eligible evidence.
 
 ### Construct and coding analyst
 

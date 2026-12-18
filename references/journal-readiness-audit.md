@@ -19,7 +19,7 @@ Run two distinct passes for substantial work. First assess the contribution, lit
 Check for issues that would block submission.
 
 - no reproducible search strategy
-- screening that discards relevant empirical abstracts solely because they omit the design or data source
+- screening that discards plausible reports solely because an abstract is unavailable or lacks method keywords, empirical details or data provenance
 - secondary data or other effects admitted without full-text verification of a primary survey or experiment
 - unclear independent-sample definition
 - dependent effect sizes analyzed as independent without correction

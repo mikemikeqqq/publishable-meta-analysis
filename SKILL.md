@@ -1,6 +1,6 @@
 ---
 name: publishable-meta-analysis
-description: Design, run, review or write a meta-analysis in English or Chinese (元分析、荟萃分析). Screen abstracts for any empirical clue. Verify primary surveys or experiments at full text and exclude secondary data. Use for literature search, PRISMA, PDF retrieval, coding, construct mapping, effect-size integration, dependence, bias, meta-SEM/MASEM, HLM, meta-regression, predictions, tables, figures, appendices and journal revisions. Preserve approved analyses.
+description: Design, run, review or write a meta-analysis in English or Chinese (元分析、荟萃分析). Retain plausible records even with sparse or missing abstracts. Verify primary surveys or experiments at full text and exclude secondary data. Use for literature search, PRISMA, PDF retrieval, coding, construct mapping, effect-size integration, dependence, bias, meta-SEM/MASEM, HLM, meta-regression, predictions, tables, figures, appendices and journal revisions. Preserve approved analyses.
 ---
 
 # Publishable Meta-Analysis
@@ -34,8 +34,8 @@ For a short task, use a compact internal record. For a project, adapt `assets/pr
 
 For new evidence selection, apply both checks below before coding an effect. They also apply to candidate lists supplied directly for extraction. Preserve previously locked analyses when the task is writing or review. Flag conflicts separately.
 
-1. **Abstract.** Advance a relevant record to full text on any one clue about the authors' empirical work. “Empirical study,” a sample size, SEM, regression, “experiment” or “survey” each suffices on its own. Record the clue. An unspecified design or data source can be checked at full text. Exclude reports clearly based only on secondary data or other ineligible designs. Keep missing abstracts or records without a discernible clue pending for follow-up.
-2. **Full text.** Determine the design and data source for each study from its methods, even if the abstract gives only a sample size or an analysis method. Verify original responses to structured questions or a researcher-imposed manipulation and comparison. Record the data source, procedure and page or section. Resolve contradictions before inclusion. Check the remaining scope and statistical criteria separately.
+1. **Title and abstract.** Favor recall. If the topic plausibly fits, advance to full text unless the available evidence clearly rules the report out. “Empirical study,” a sample size, SEM, regression, “experiment,” “survey,” reported findings or a comparison between groups each suffice. These are examples, not required keywords. A relevant title alone can justify retrieval when the abstract is missing or vague. Record the clue or the reason for retaining an uncertain report. Exclude clear secondary-only reports and other clearly ineligible designs. Keep mixed or uncertain data sources for study-level checks.
+2. **Full text.** Determine the design and data source for each study from its methods, regardless of abstract detail. Verify original responses to structured questions or a researcher-imposed manipulation and comparison. Record the data source, procedure and page or section. Resolve contradictions before inclusion. Check the remaining scope and statistical criteria separately.
 
 Exclude secondary analyses even when the original dataset came from a survey or experiment. In mixed reports, retain only separable effects from qualifying studies. Never use an eligible component to admit another dataset or an inseparable pooled estimate. See `references/research-workflow.md` for examples and `references/coding-and-moderators.md` for recording decisions.
 

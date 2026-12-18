@@ -6,7 +6,7 @@ Status, date, data version, author-approved decisions and remaining choices. Dis
 
 ## 2. Unit of analysis and sample independence
 
-Advance relevant abstracts with any empirical clue, including a sample size or SEM alone, unless clearly ineligible. Verify a primary questionnaire survey or participant experiment at full text. Record the data source and method location per study. Exclude secondary data and other designs. Specify how to resolve missing evidence, mixed samples and nonseparable estimates before extraction.
+Advance potentially relevant reports unless clearly ineligible. Record an empirical clue or a reason for retrieval based on the title or topic when the abstract is missing or uninformative. Verify a primary questionnaire survey or participant experiment at full text. Record the data source and method location per study. Exclude secondary data and other designs. Specify how to resolve missing evidence, mixed samples and nonseparable estimates before extraction.
 
 ## 3. Construct and relationship definitions
 

@@ -75,7 +75,7 @@ Combine relevant concept blocks and verify the coverage.
 - phenomenon terms
 - construct aliases
 - outcome terms
-- method terms, if needed
+- optional method terms in supplemental searches, keeping a topic search independent of design keywords
 - context exclusions, if justified.
 
 Document exact syntax separately for each database because field tags and wildcard rules differ. Record search date, database, query, filters, result count, and export file.
@@ -106,14 +106,16 @@ Define eligibility separately at each level.
 
 Only primary questionnaire surveys and participant experiments qualify. Keep the search broad enough to retrieve papers that describe their procedures without using these exact terms. Apply the following checks to every record, including grey literature and citation-search results.
 
-1. **Screen the abstract.** Advance a topic-relevant record on any single indication of empirical work in the focal paper. Examples include “empirical study,” a sample size, participant or respondent counts, SEM, regression, an estimated association, “experiment” or “survey.” Record the wording. The abstract can leave the design, recruitment and data source unspecified. Check those details at full text. Ignore references to earlier studies and future proposals. Exclude a report at screening if the abstract clearly describes only secondary data or another ineligible design, even if it also gives a sample size or mentions SEM. If the abstract is missing or contains no empirical clue, seek more information and keep the record pending.
+1. **Screen for possible relevance.** Use the title, abstract and available bibliographic information. If the topic plausibly fits, advance the report unless there is a clear reason to exclude it. Any single empirical clue suffices, including “empirical study,” sample size, SEM, regression, “experiment,” “survey,” an association, a group difference or a statement of findings. A relevant title or research question can also justify retrieval when no such clue appears. If data provenance is unclear or the abstract is missing, record why the report warrants review and seek the full text. Exclude reports clearly based entirely on secondary data or other ineligible designs. When a paper may combine sources, assess its studies separately. Keep a record pending only if there is too little information to judge even possible relevance or identify the report.
 2. **Read the methods for each study.** Trace the sample, who collected the data, when and for what purpose. For a questionnaire survey, verify how participants were recruited and how structured responses were obtained for this study. For an experiment, identify the intervention or manipulation, its comparison across or within participants, and the response measured. An original field experiment can measure observed behavior. An experiment need not include a questionnaire. Record a page or section supporting the decision.
-3. **Decide eligibility from the full text.** The abstract clue belongs to the report. Verify the design and data source separately for each study, including components the abstract does not describe. A generic clue need not identify the eventual design. Exclude secondary analyses even when the abstract mentions surveys or experiments. Hold unresolved discrepancies outside the eligible set and document the disposition of each assessed report.
+3. **Decide eligibility from the full text.** Assess every study, including those omitted from the abstract. Exclude secondary analyses even when the abstract mentions a survey or experiment. Keep unresolved full-text eligibility decisions outside the included set. Document each assessed report's disposition. Count records advanced despite limited details with the other candidates for retrieval, never again as pending or included at that stage.
 4. **Check the estimate.** Require a separable effect from an eligible component before quantitative synthesis. Apply the topic, population, construct, overlap and statistical criteria independently. Keep a mixed report once if it contributes at least one eligible study. Record excluded components in the study log without counting that report again as a full-text exclusion.
 
 | Evidence available | Screening or eligibility decision |
 |---|---|
 | The only empirical clue is “empirical study,” “N = 320” or “we used SEM.” | Advance each case to full text. Verify the data source there. |
+| A relevant title has no abstract, or the abstract states only the research question. | Advance and record the topic match. Leave unavailable details blank. |
+| An abstract mentions platform data without describing their origin. | Advance. Determine whether the authors ran a new experiment or reused existing records. |
 | An abstract reports SEM on a pre-existing national survey and no other study. | Exclude at screening because all data are secondary. |
 | Respondents completed scales. A panel provider recruited participants for a new questionnaire fielded by the authors. | Eligible primary survey. |
 | Two experiments are reported. Participants saw different displays assigned by the research team, with clicks measured during the intervention. | Eligible primary experiments. |

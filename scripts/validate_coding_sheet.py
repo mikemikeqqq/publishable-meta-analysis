@@ -31,12 +31,12 @@ def is_blank(value: Any) -> bool:
 
 def check_study_logs(path: Path, effects: pd.DataFrame) -> tuple[list[str], list[str]]:
     """Check the bundled workbook's links. A reader must verify the actual passages."""
-    separate = "Check abstract and full-text evidence in the separate screening and eligibility records."
+    separate = "Check the screening rationale and full-text evidence in the separate screening and eligibility records."
     if path.suffix.lower() not in {".xlsx", ".xlsm", ".xls"}:
         return [], [separate]
     with pd.ExcelFile(path) as book:
         required = {
-            "screening": ["PaperID", "Abstract", "Reason", "Screening decision"],
+            "screening": ["PaperID", "Reason", "Screening decision"],
             "eligibility": ["PaperID", "StudyID", "Design", "Notes", "Source location", "Coding status",
                             "Original empirical study", "Full text assessed"],
         }
@@ -58,8 +58,8 @@ def check_study_logs(path: Path, effects: pd.DataFrame) -> tuple[list[str], list
 
     screened = logs["screening"]
     advanced = screened["Screening decision"].str.lower().isin({"advance", "进入全文获取阶段"})
-    with_clue = documented(screened["Abstract"]) & documented(screened["Reason"])
-    reports = set(screened.loc[advanced & with_clue, "PaperID"])
+    # A relevant title can justify retrieval even without an abstract.
+    reports = set(screened.loc[advanced & documented(screened["Reason"]), "PaperID"])
 
     studies = logs["eligibility"]
     ready = studies["Coding status"].str.lower().isin({"ready", "可进入编码"})
@@ -76,7 +76,7 @@ def check_study_logs(path: Path, effects: pd.DataFrame) -> tuple[list[str], list
         effects[["publication_id", "study_id", "design"]].itertuples(index=False, name=None), start=2
     ):
         if str(paper).strip() not in reports:
-            errors.append(f"Row {row} lacks a positive abstract screen with the abstract and any empirical clue (e.g., N or SEM).")
+            errors.append(f"Row {row} lacks a decision to advance with a recorded screening reason (topic match or empirical clue).")
         if (str(paper).strip(), str(study).strip(), str(design).strip()) not in verified:
             errors.append(f"Row {row} lacks a unique study cleared for coding with matching design and full-text evidence.")
     return errors, []

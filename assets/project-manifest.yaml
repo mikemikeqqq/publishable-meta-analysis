@@ -42,14 +42,15 @@ eligibility:
   # Apply to new screening. Preserve the actual scope of completed analyses.
   study_design:
     allowed: ["primary survey", "primary experiment"]
-    require_abstract_clue: true
-    abstract_clue_examples: ["empirical study", "sample size", "SEM", "regression", "experiment", "survey"]
+    require_abstract_clue: false
+    advance_if_plausibly_relevant_unless_clearly_ineligible: true
+    abstract_clue_examples: ["empirical study", "sample size", "SEM", "regression", "experiment", "survey", "group difference", "reported finding"]
     any_empirical_clue_suffices_for_full_text_review: true
     require_design_named_in_abstract: false
     exclude_reports_clearly_based_entirely_on_secondary_data: true
     require_full_text_confirmation: true
     exclude_secondary_data: true
-    unresolved: pending
+    unresolved_full_text_eligibility: pending
     mixed_reports: eligible_components_only
   publication_level: []
   sample_level: []
