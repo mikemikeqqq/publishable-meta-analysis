@@ -51,7 +51,8 @@ Load only what the task requires. The Chinese prompt library offers copyable req
 | Effect-size conversion, pooling, diagnostics, model choice or interpretation | `references/statistics-guide.md` |
 | Theory, contribution, literature dialogue, manuscript or response writing | `references/manuscript-writing-guide.md` |
 | Matching an exemplar and deciding what belongs in the article | `references/source-patterns.md` |
-| Table shells, black-and-white diagrams, PRISMA and supplementary files | `references/tables-figures-appendices.md` |
+| PRISMA 2020 flow chart, phased updates and count checks | `references/prisma-flow-zh.md` (copyable prompt) and the PRISMA section in `references/tables-figures-appendices.md` |
+| Table shells, black-and-white diagrams and supplementary files | `references/tables-figures-appendices.md` |
 | Literature support, comparable precedents and bibliography | `references/reference-integrity.md` |
 | Reviewer checks, revision and final verification | `references/journal-readiness-audit.md` |
 | Independent review when authorized and available | `references/multi-agent-orchestration.md` |
@@ -71,7 +72,7 @@ Load only what the task requires. The Chinese prompt library offers copyable req
 - In critique, be direct about identification, overlap, evidence and the consequence for publication. In a manuscript, state supported conclusions precisely and positively. Put material design boundaries and proposed tests together in Limitations and Future Research. Keep essential methods and uncertainty with the results.
 - Use established constructs and verified literature. Explain what prior studies disagree about, what the synthesis distinguishes and how each result revises a specific claim. Revisit those studies in the Discussion. Use `assets/claim-evidence-matrix.csv` for complex revisions.
 - Adapt `assets/manuscript-outline.md` to the journal and exemplar. Prefer a concise, finding-led abstract unless reporting rules require numbers. With all four analyses, a useful Results sequence is *Effect size integration*, *Meta-SEM results*, *HLM results*, *Prediction of effect sizes*. Omit inapplicable sections. Avoid a repeated list of research questions.
-- Use compact, editable, single-spaced tables without color or shading. Default to 12 pt Times New Roman for English and 12 pt SimSun for Chinese. Use monochrome figures. Separate an uncluttered conceptual framework from a coefficient diagram. Each supplement should answer a specific reproducibility or sensitivity question.
+- Use compact, editable, single-spaced tables without color or shading. Default to 12 pt Times New Roman for English and 12 pt SimSun for Chinese. Use monochrome conceptual and statistical figures. For PRISMA use the two-column study selection layout with a yellow header, blue stage labels and pending downstream nodes. Separate an uncluttered conceptual framework from a coefficient diagram. Each supplement should answer a specific reproducibility or sensitivity question.
 
 ## Use the bundled utilities selectively
 
@@ -80,7 +81,7 @@ The optional Python utilities use Python 3.10+ and `requirements.txt`. Run from 
 ```bash
 python scripts/validate_coding_sheet.py analysis.xlsx --sheet effect_sizes --schema assets/coding-schema.json --out coding-audit.md
 python scripts/effect_size_converter.py --help
-python scripts/generate_prisma.py reconciled-counts.json --out flow.svg
+python scripts/generate_prisma.py reconciled-counts.json --out flow.svg --bundle
 python scripts/generate_meta_figures.py forest study-estimates.csv --out forest.svg
 python scripts/generate_meta_figures.py funnel study-estimates.csv --out funnel.svg
 python scripts/generate_meta_figures.py predicted model-predictions.csv --out predictions.svg

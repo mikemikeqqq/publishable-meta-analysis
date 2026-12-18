@@ -54,23 +54,33 @@ A results diagram can display coefficients and p values or intervals. Distinguis
 
 ### PRISMA
 
-Use the [appropriate PRISMA flow structure](https://www.prisma-statement.org/prisma-2020-flow-diagram) for the design. Preserve parallel sources, update searches and multiple reports per study. Do not force separate logs into a single funnel. Within comparable units check the arithmetic.
+Use the [PRISMA 2020 flow diagrams](https://www.prisma-statement.org/prisma-2020-flow-diagram) to select the applicable reporting structure. The [reusable Chinese prompt](prisma-flow-zh.md) describes the adapted two-column layout. Use English labels, a yellow title bar, blue vertical stage markers, a cream screening node and a light blue inclusion node. Draw exclusions to the right. Citation searches point left into the main line only when new records join before screening. Preserve the same structure and mark unstarted downstream nodes **Pending**.
 
-- Unique records screened equal identified records less documented pre-screening removals for the accounted stream.
-- Screened records split into excluded, retained and pending decisions. Map retained records to reports before calculating retrieval totals.
-- Reports sought split into retrieved, unsuccessful and pending. Retrieved reports split into assessed and awaiting assessment.
-- Assessed reports split into exclusions by one primary reason, inclusions and unresolved cases. Separately count studies, independent samples, eligible reports for coding and contributors to each synthesis.
+Start with actual exports, screening decisions, report IDs, retrieval outcomes, full-text reasons and contributing report IDs. Keep search-engine hits separate from the records available for screening. Never present a targeted register as the downstream result of an unlinked broad search. Use separate flows for updates, parallel registers or citations joining at a later stage if the streams cannot be reconciled. Do not insert example counts to bridge gaps.
 
-For an intermediate diagram show pending downstream work explicitly. A partial title-screen list or curated candidate register cannot be treated as the denominator for a full database search. Keep a visible break or separate panels when counts cannot be linked. The bundled `generate_prisma.py` supports a single reconciled stream. Set `stage` in a copy of `../assets/prisma-counts.json`. Keep English labels for this plotting utility. For separate streams, nonunique record-to-report links, or other language requirements, use a custom diagram.
+#### Input and reconciliation
 
-| Stage | Inputs in addition to earlier stages |
+Copy `../assets/prisma-counts.json` for a single reconciled stream. Replace the demonstration counts and source notes. Use nonnegative integers. Choose `stage` and omit later fields. The four stages are cumulative.
+
+| Stage | Verified inputs and accounting |
 |---|---|
-| `screening` | Identified and removed counts, `screened`, `screened_excluded` and any `screening_pending` |
-| `retrieval` | `reports_sought`, `not_retrieved` and any `retrieval_pending` |
-| `eligibility` | `full_text_assessed`, `full_text_exclusion_reasons`, `included_reports` meaning eligible at this stage and any `eligibility_pending` |
-| `complete` | Reconcile decisions, resolve pending counts, and add verified `included_studies`, `independent_samples`, `synthesis_reports` and `effects` where available |
+| `screening` | `identified_databases` and `identified_other` are counts before removals. Optional `source_counts` lists named sources whose sum equals those two totals. Subtract `removed_duplicates` and `removed_other`. Add only net new `citation_searches` not counted in those sources. Omit the citation field when no separate search was run. Check against `screened`. |
+| `screening` decisions | Subtract `screened_excluded` and `screening_pending` to obtain retained records. Reconcile with `retained_records` if provided. Use `reports_selected` for unique candidates after mapping. A different total requires a documented `record_to_report_note`. Omission assumes one retained record per report. |
+| `retrieval` | `reports_sought` plus `not_yet_sought` accounts for selected reports. Subtract `not_retrieved` and `retrieval_pending` from reports sought. Check against `reports_retrieved` when supplied. |
+| `eligibility` | `full_text_assessed` excludes reports still awaiting assessment. Enter one primary exclusion reason per excluded report in `full_text_exclusion_reasons` and compare the summed counts with `full_text_excluded` if available. Assessed reports equal exclusions plus `eligibility_pending` plus `included_reports` (eligible for coding). Keep the final node pending. |
+| `complete` | Resolve outstanding counts. Supply `synthesis_reports` from distinct report IDs contributing to the quantitative synthesis. The final node uses that count. Any eligible reports outside the synthesis are shown separately. In legacy complete files without `synthesis_reports`, use `included_reports` only when verified as the final count. Keep `included_studies`, `independent_samples` and `effects` in the ledger. |
 
-Omit unknown downstream fields. The tool never infers study counts from report counts. Pending fields default to zero, so supply them explicitly for unfinished decisions. Inspect labels after rendering.
+Unfinished decisions within a stage must be entered explicitly. Omitted pending counts within an active stage mean zero. Use a preceding stage if those counts are unknown. Keep demonstrably irrelevant or secondary-only reports out of the evidence base. Do not count an entire mixed report as excluded when an eligible component contributes.
+
+Use `source_notes` to map node keys to the actual register or worksheet and row range. For breakdowns use keys such as `source_counts.Scopus` and `full_text_exclusion_reasons.Secondary data analysis`. Without a note, the ledger identifies the input key only. Verify the original evidence before handoff.
+
+Run from the skill root with a new output name for each version.
+
+```sh
+python scripts/generate_prisma.py reconciled-counts.json --out study-flow.svg --bundle
+```
+
+The bundle contains editable SVG text, vector PDF, white-background 600 dpi PNG and a UTF-8 counts CSV with units, sources and calculations. Without `--bundle`, the filename extension selects one figure. Inspect each export for clipping, arrow direction, count consistency, legible labels and the correct distinction between selected, sought, assessed, eligible and contributing reports.
 
 ### Data figures
 

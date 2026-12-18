@@ -2,7 +2,7 @@
 
 A bilingual Codex skill for quantitative evidence synthesis. Start with one question, one stage or a full review. Use an existing codebook and fitted models, or plan a new analysis.
 
-[中文分阶段提示词](references/staged-prompts-zh.md) · [Excel 编码模板](assets/coding-sheet-template.xlsx) · [Statistical guide](references/statistics-guide.md) · [Manuscript guide](references/manuscript-writing-guide.md)
+[中文分阶段提示词](references/staged-prompts-zh.md) · [PRISMA 流程图提示词](references/prisma-flow-zh.md) · [Excel 编码模板](assets/coding-sheet-template.xlsx) · [Statistical guide](references/statistics-guide.md) · [Manuscript guide](references/manuscript-writing-guide.md)
 
 ## 安装与使用
 
@@ -26,6 +26,12 @@ git clone https://github.com/mikemikeqqq/publishable-meta-analysis.git "$HOME/.a
 
 Retrieve potentially relevant reports unless clearly ineligible, including those with unclear or missing abstracts. At full text, verify a primary survey or experiment and exclude secondary data. Reconcile mixed reports study by study using the [eligibility rules](references/research-workflow.md#study-design-and-data-source).
 
+## PRISMA 2020 流程图
+
+> $publishable-meta-analysis 根据我提供的日志更新 PRISMA 图。保留黄色标题栏、蓝色阶段标识和双栏布局。只填写本轮已核实的节点，后续阶段保留 Pending。交付 600 dpi PNG、矢量 PDF、可编辑 SVG 和节点核对表。
+
+可直接复制[完整绘图提示词](references/prisma-flow-zh.md)。[输入示例](assets/prisma-counts.json)中的数值仅供测试。按[计数说明](references/tables-figures-appendices.md#prisma)替换为项目数据。引文追溯只计新增记录，具备编码资格的报告与实际贡献效应的报告分开统计。
+
 ## Choose a starting point
 
 | Task | Resource |
@@ -48,7 +54,7 @@ The writing and research instructions can be used on their own. For checks and p
 ```sh
 python -m pip install -r requirements.txt
 python scripts/effect_size_converter.py --type r --value 0.25 --n 120
-python scripts/generate_prisma.py assets/prisma-counts.json --out example-flow.svg
+python scripts/generate_prisma.py assets/prisma-counts.json --out example-flow.svg --bundle
 python scripts/generate_meta_figures.py predicted assets/predicted-effects-template.csv --bars --out example-predictions.svg
 ```
 

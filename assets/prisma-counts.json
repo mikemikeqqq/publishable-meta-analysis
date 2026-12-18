@@ -1,22 +1,50 @@
 {
   "stage": "complete",
-  "title": "PRISMA Flow of Evidence Identification and Selection",
+  "title": "Study identification and selection",
+  "source_counts": {
+    "Scopus": 540,
+    "PubMed": 120,
+    "Semantic Scholar": 240,
+    "ProQuest": 100,
+    "Other sources": 50
+  },
   "identified_databases": 1000,
   "identified_other": 50,
-  "removed_duplicates": 200,
+  "removed_duplicates": 220,
   "removed_other": 0,
+  "citation_searches": 20,
   "screened": 850,
   "screened_excluded": 600,
+  "screening_pending": 0,
+  "reports_selected": 250,
   "reports_sought": 250,
   "not_retrieved": 5,
   "full_text_assessed": 245,
   "full_text_exclusion_reasons": {
-    "Secondary data": 25,
-    "Other ineligible design": 15,
-    "Wrong construct or context": 70,
-    "Insufficient statistics": 35
+    "Scope or population mismatch": 42,
+    "Review or theoretical report": 28,
+    "Secondary data analysis": 25,
+    "Qualitative-only evidence": 10,
+    "Ineligible research design": 5,
+    "Target statistics unavailable": 35
   },
   "included_reports": 100,
+  "synthesis_reports": 100,
   "included_studies": 95,
-  "independent_samples": 110
+  "independent_samples": 110,
+  "source_notes": {
+    "identified_databases": "Example database export totals",
+    "identified_other": "Example supplemental search log",
+    "removed_duplicates": "Example duplicate register",
+    "citation_searches": "Example citation search log after deduplication",
+    "screened": "Example screening register",
+    "screened_excluded": "Example screening decisions",
+    "reports_selected": "Example record-to-report crosswalk",
+    "reports_sought": "Example retrieval log",
+    "not_retrieved": "Example retrieval outcomes",
+    "full_text_assessed": "Example assessment log",
+    "full_text_excluded": "Example primary reasons",
+    "included_reports": "Example coding eligibility log",
+    "synthesis_reports": "Example contributing report IDs"
+  }
 }

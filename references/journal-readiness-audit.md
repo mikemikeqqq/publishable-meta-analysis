@@ -48,7 +48,7 @@ Check for issues that would block submission.
 - Are search strings reproducible?
 - Are grey literature and citation chasing addressed?
 - Are exclusions transparent?
-- Do PRISMA counts reconcile?
+- Do the PRISMA source totals, net citation additions, removals, report links and mutually exclusive full-text reasons reconcile? Does the final count match distinct contributing reports, with unfinished nodes marked Pending?
 
 ### Coding
 
